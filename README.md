@@ -19,16 +19,6 @@ O objetivo é apresentar treinamentos, trabalhos aplicados e informações de co
     └── trabalhos/
 ```
 
-## Como visualizar
-
-Abra o arquivo `index.html` no navegador ou use uma extensão como **Live Server**.
-
-Não é necessário `npm install` nem `npm run`.
-
-## Publicação
-
-Pode ser publicado em serviços como **GitHub Pages**, **Netlify** ou **Vercel** como site estático.
-
 ## Licença
 
 Uso pessoal. Conteúdo e imagens pertencem a Jean Carlos Ortega.
