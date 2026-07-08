@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jean Ortega | Treinamentos Comportamentais e Liderança</title>
+  <meta name="description" content="Treinamentos em desenvolvimento comportamental, PDL, liderança e alta performance para equipes e líderes.">
+  <link rel="icon" type="image/png" href="assets/icons/alvo-de-dardos.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="logo">Jean Carlos Ortega</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="main-nav" aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#formacoes" class="nav-link">Formações</a></li>
+          <li><a href="#trabalhos" class="nav-link">Trabalhos</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <img src="assets/img/foto-perfil-hero.jpg" alt="Foto profissional de Jean Carlos Ortega" class="hero-image reveal">
+        <div class="reveal">
+          <h1>Transforme pessoas e equipes com treinamentos que geram resultado</h1>
+          <p class="subtitle">
+            Atuo com treinamentos comportamentais, PNL, liderança e comunicação para desenvolver talentos,
+            fortalecer cultura organizacional e impulsionar a performance das equipes.
+          </p>
+          <div class="hero-actions">
+            <a href="#formacoes" class="btn btn-primary nav-link">Conhecer Formações</a>
+            <a href="#contato" class="btn btn-outline nav-link">Agendar Conversa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacoes" class="section">
+      <div class="container">
+        <h2 class="reveal">Formações e treinamentos</h2>
+        <p class="section-intro reveal">Programas práticos, personalizados e alinhados às necessidades da sua empresa.</p>
+        <div class="cards">
+          <article class="card reveal">
+            <img src="https://picsum.photos/seed/behavioral-training/400/260" alt="Treinamento comportamental">
+            <h3>Comportamental</h3>
+            <p>Autoconhecimento, inteligência emocional e postura profissional para o dia a dia corporativo.</p>
+          </article>
+          <article class="card reveal">
+            <img src="assets/img/foto-PNL.jpeg" alt="Programação Neuro Linguística">
+            <h3>PNL</h3>
+            <p>Aplicação de técnicas de Programação Neurolinguística para desenvolver comunicação, liderança, autoconhecimento e
+                mudança de comportamentos de forma prática.</p>
+          </article>
+          <article class="card reveal">
+            <img src="https://picsum.photos/seed/leadership-coaching/400/260" alt="Treinamento de liderança">
+            <h3>Liderança</h3>
+            <p>Formação de líderes com foco em feedback, gestão de pessoas, tomada de decisão e engajamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trabalhos" class="section section-alt">
+      <div class="container">
+        <h2 class="reveal">Trabalhos aplicados</h2>
+        <p class="section-intro reveal">
+          Alguns exemplos de treinamentos realizados, com foco no desafio enfrentado e no resultado esperado.
+        </p>
+
+        <div class="carousel reveal" aria-label="Carrossel de trabalhos aplicados">
+          <button class="carousel-btn prev" type="button" aria-label="Slide anterior">&#10094;</button>
+          <div class="carousel-track"></div>
+
+          <button class="carousel-btn next" type="button" aria-label="Próximo slide">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Navegação do carrossel"></div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container about">
+        <img src="assets/img/foto-sobre-mim.jpg" alt="Foto do facilitador" class="reveal">
+        <div class="reveal">
+          <h2>Sobre mim</h2>
+          <p>
+            Sou facilitador(a) de desenvolvimento humano com experiência em treinamentos corporativos,
+            mentoria de líderes e programas de evolução comportamental.
+          </p>
+          <p>
+            Minha abordagem une teoria, prática e escuta ativa para criar experiências de aprendizado
+            que realmente mudam comportamentos e fortalecem equipes de alta performance.
+          </p>
+          <ul class="skills">
+            <li>Facilitação de grupos</li>
+            <li>Coaching de liderança</li>
+            <li>PDL e carreira</li>
+            <li>Comunicação assertiva</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container contact-box reveal">
+        <h2>Vamos desenvolver sua equipe?</h2>
+        <p>Entre em contato para propostas de treinamento, palestras ou consultoria em desenvolvimento humano.</p>
+        <a href="mailto:seunome@email.com" class="btn btn-primary">Enviar E-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="work-modal" id="work-modal" aria-hidden="true">
+    <div class="work-modal-backdrop" data-close-modal="true"></div>
+    <div class="work-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+      <button class="work-modal-close" type="button" aria-label="Fechar galeria" data-close-modal="true">&times;</button>
+      <h3 id="work-modal-title"></h3>
+      <p class="work-modal-description" id="work-modal-description"></p>
+
+      <div class="work-gallery">
+        <button class="work-gallery-btn prev" type="button" aria-label="Foto anterior">&#10094;</button>
+        <img class="work-gallery-image" src="" alt="">
+        <button class="work-gallery-btn next" type="button" aria-label="Próxima foto">&#10095;</button>
+      </div>
+
+      <div class="work-gallery-dots" aria-label="Navegação das fotos"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
