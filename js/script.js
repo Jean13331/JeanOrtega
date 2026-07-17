@@ -4,6 +4,16 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelectorAll(".nav-link");
 const sections = document.querySelectorAll("section[id]");
 const revealElements = document.querySelectorAll(".reveal");
+const PAGE_TITLE = "Jean Ortega | Treinamentos Comportamentais e Liderança";
+const ROUTE_TITLES = {
+  inicio: "Início",
+  formacoes: "Formações",
+  trabalhos: "Trabalhos",
+  sobre: "Sobre",
+  contato: "Contato",
+};
+
+let isScrollingToRoute = false;
 
 if (year) {
   year.textContent = new Date().getFullYear();
@@ -13,6 +23,65 @@ function closeMobileMenu() {
   header?.classList.remove("nav-open");
   menuToggle?.setAttribute("aria-expanded", "false");
   menuToggle?.setAttribute("aria-label", "Abrir menu");
+}
+
+function setActiveNav(routeId) {
+  navLinks.forEach((link) => {
+    const isMenuLink = link.closest(".menu");
+    if (!isMenuLink) {
+      return;
+    }
+    link.classList.toggle("active", link.getAttribute("href") === `#${routeId}`);
+  });
+}
+
+function updateRoute(routeId, { replace = false } = {}) {
+  if (!routeId || !ROUTE_TITLES[routeId]) {
+    return;
+  }
+
+  const nextHash = `#${routeId}`;
+  const currentHash = window.location.hash || "#inicio";
+
+  if (currentHash !== nextHash) {
+    const url = `${window.location.pathname}${window.location.search}${nextHash}`;
+    if (replace) {
+      history.replaceState({ route: routeId }, "", url);
+    } else {
+      history.pushState({ route: routeId }, "", url);
+    }
+  }
+
+  document.title = `${ROUTE_TITLES[routeId]} | ${PAGE_TITLE}`;
+  setActiveNav(routeId);
+}
+
+function scrollToRoute(routeId, { updateHistory = true, replace = false } = {}) {
+  const target = document.getElementById(routeId);
+
+  if (!target) {
+    return;
+  }
+
+  isScrollingToRoute = true;
+  const offset = header ? header.offsetHeight + 12 : 0;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+  window.scrollTo({
+    top,
+    behavior: "smooth",
+  });
+
+  if (updateHistory) {
+    updateRoute(routeId, { replace });
+  } else {
+    setActiveNav(routeId);
+    document.title = `${ROUTE_TITLES[routeId]} | ${PAGE_TITLE}`;
+  }
+
+  window.setTimeout(() => {
+    isScrollingToRoute = false;
+  }, 700);
 }
 
 menuToggle?.addEventListener("click", () => {
@@ -30,21 +99,14 @@ navLinks.forEach((link) => {
     }
 
     event.preventDefault();
-    const target = document.querySelector(href);
+    const routeId = href.slice(1);
 
-    if (!target) {
+    if (!ROUTE_TITLES[routeId]) {
       return;
     }
 
     closeMobileMenu();
-
-    const offset = header ? header.offsetHeight + 12 : 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-
-    window.scrollTo({
-      top,
-      behavior: "smooth",
-    });
+    scrollToRoute(routeId);
   });
 });
 
@@ -64,15 +126,21 @@ revealElements.forEach((element) => revealObserver.observe(element));
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
+    if (isScrollingToRoute) {
+      return;
+    }
+
     entries.forEach((entry) => {
       if (!entry.isIntersecting) {
         return;
       }
 
       const id = entry.target.getAttribute("id");
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-      });
+      if (!id || !ROUTE_TITLES[id]) {
+        return;
+      }
+
+      updateRoute(id, { replace: true });
     });
   },
   { threshold: 0.4, rootMargin: `-${header ? header.offsetHeight : 0}px 0px -45% 0px` }
@@ -85,6 +153,24 @@ window.addEventListener("scroll", () => {
     header.classList.toggle("scrolled", window.scrollY > 20);
   }
 });
+
+window.addEventListener("popstate", () => {
+  const routeId = (window.location.hash || "#inicio").slice(1);
+  if (ROUTE_TITLES[routeId]) {
+    scrollToRoute(routeId, { updateHistory: false });
+  }
+});
+
+const initialRoute = (window.location.hash || "#inicio").slice(1);
+if (ROUTE_TITLES[initialRoute]) {
+  if (window.location.hash) {
+    window.setTimeout(() => {
+      scrollToRoute(initialRoute, { updateHistory: false, replace: true });
+    }, 50);
+  } else {
+    updateRoute("inicio", { replace: true });
+  }
+}
 
 const carousel = document.querySelector(".carousel");
 const carouselTrack = document.querySelector(".carousel-track");
